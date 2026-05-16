@@ -1,0 +1,10 @@
+Initial commit: IC-Pilot v0.1.0
+
+IC design automation agent with:
+- EDA flow orchestration (lint, synthesis, simulation, formal)
+- RTL code generation (SystemVerilog module/testbench templates)
+- YAML config management with dataclass schema
+- Structured JSON logging with stage tracking
+- 11 unit tests covering core modules
+
+Tech stack: Python 3.12, Click, Rich, PyYAML, pytest

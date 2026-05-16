@@ -1,0 +1,36 @@
+# IC-Pilot Configuration
+# EDA flow orchestration and RTL generation agent
+
+project:
+  name: IC-Pilot
+  version: 0.1.0
+
+eda_tools:
+  synthesis:
+    tool: "dc_shell"           # Design Compiler
+    tcl_template: "./templates/synth.tcl"
+  simulation:
+    tool: "vcs"                 # VCS / ModelSim
+    options: "-full64 -sverilog"
+  lint:
+    tool: "spyglass"
+  formal:
+    tool: "formality"
+
+rtl_templates:
+  path: "./templates/rtl/"
+  default_language: "systemverilog"
+
+agent:
+  llm_provider: "openai"
+  model: "gpt-4"
+  temperature: 0.3
+  max_tokens: 4096
+  context_files:
+    - "design_spec.md"
+    - "interface.yaml"
+
+logging:
+  level: "INFO"
+  format: "json"
+  file: "./logs/ic_pilot.log"
